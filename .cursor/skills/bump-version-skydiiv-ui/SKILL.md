@@ -33,4 +33,4 @@ Current `"version": "1.0.0"` → write `"version": "1.1.0"` in `design/ui/packag
 
 ## Output
 
-Report current version → new version and the file changed. Do not create a commit. If the user also wants a commit message, use the `suggest-commit-message` skill.
+Report current version → new version and the file changed. Do not create a commit. If the user also wants a commit message, use the `generate-commit-message` skill.

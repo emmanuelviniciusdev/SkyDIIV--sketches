@@ -1,12 +1,12 @@
 ---
-name: suggest-commit-message
+name: generate-commit-message
 description: >-
-  Suggest a Conventional Commits message from the current git diff without
+  Generate a Conventional Commits message from the current git diff without
   creating a commit. Use when the user asks for a commit message, a conventional
   commit, or help naming staged or unstaged changes.
 ---
 
-# Suggest commit message
+# Generate commit message
 
 Propose one Conventional Commits subject for the current working tree. Do not stage files. Do not create a commit.
 
