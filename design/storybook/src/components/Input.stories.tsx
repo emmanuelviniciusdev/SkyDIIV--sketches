@@ -18,6 +18,7 @@ const meta = {
   },
   argTypes: {
     disabled: { control: 'boolean' },
+    autoLowercase: { control: 'boolean' },
     type: {
       control: 'select',
       options: ['text', 'email', 'password', 'search'],
@@ -33,8 +34,8 @@ export const Default: Story = {
     const canvas = within(canvasElement)
     const input = canvas.getByPlaceholderText('your name')
     await expect(input).toBeVisible()
-    await userEvent.type(input, 'sky')
-    await expect(input).toHaveValue('sky')
+    await userEvent.type(input, 'Ada')
+    await expect(input).toHaveValue('ada')
   },
 }
 

@@ -1,8 +1,49 @@
+'use client'
+
 import * as React from 'react'
 
 import { cn } from '../lib/utils'
 
-function Input({ className, type, ...props }: React.ComponentProps<'input'>) {
+const TEXT_LIKE_TYPES = new Set(['text', 'search', 'email', 'tel', 'url'])
+
+export type InputProps = React.ComponentProps<'input'> & {
+  autoLowercase?: boolean
+}
+
+function shouldRewriteToLowercase(
+  type: React.HTMLInputTypeAttribute | undefined,
+  autoLowercase: boolean,
+) {
+  if (!autoLowercase) {
+    return false
+  }
+
+  if (type == null || type === '') {
+    return true
+  }
+
+  return TEXT_LIKE_TYPES.has(type)
+}
+
+function rewriteToLowercase(event: { target: EventTarget | null }) {
+  const target = event.target
+  if (!(target instanceof HTMLInputElement)) {
+    return
+  }
+
+  target.value = target.value.toLowerCase()
+}
+
+function Input({
+  className,
+  type,
+  autoLowercase = true,
+  onChange,
+  onInput,
+  ...props
+}: InputProps) {
+  const rewrite = shouldRewriteToLowercase(type, autoLowercase)
+
   return (
     <input
       type={type}
@@ -17,6 +58,18 @@ function Input({ className, type, ...props }: React.ComponentProps<'input'>) {
         className,
       )}
       {...props}
+      onChange={(event) => {
+        if (rewrite) {
+          rewriteToLowercase(event)
+        }
+        onChange?.(event)
+      }}
+      onInput={(event) => {
+        if (rewrite) {
+          rewriteToLowercase(event)
+        }
+        onInput?.(event)
+      }}
     />
   )
 }

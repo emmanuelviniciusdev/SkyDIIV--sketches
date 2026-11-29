@@ -30,6 +30,7 @@ export {
   EmptyStateTitle,
 } from './components/empty-state'
 export { Input } from './components/input'
+export type { InputProps } from './components/input'
 export { Label } from './components/label'
 export { LoadingEarth } from './components/loading-earth'
 export { SkyChannelsLogo, SkyDiivLogo } from './components/logo'
