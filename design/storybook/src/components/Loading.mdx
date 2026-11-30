@@ -8,7 +8,9 @@ import * as LoadingStories from './Loading.stories'
 
 Wait is a pixel mark. Compact enough for chrome and copy. Earth is normally the mark for synchronization. Pair either with a short status line when the wait is not obvious.
 
-When motion is reduced, the mark stays still.
+Lines that are not ready yet are pixel bars. Stack them in the rhythm of the copy they stand in for. Neighbors chase in opposite directions. A still bar holds one frame when the placeholder should not move.
+
+When motion is reduced, the mark and the bars stay still.
 
 <table>
   <thead>
@@ -33,6 +35,14 @@ When motion is reduced, the mark stays still.
     <tr>
       <td>Earth</td>
       <td>synchronization in progress</td>
+    </tr>
+    <tr>
+      <td>Bars</td>
+      <td>stand in for lines of copy</td>
+    </tr>
+    <tr>
+      <td>Still</td>
+      <td>a bar that holds one frame</td>
     </tr>
   </tbody>
 </table>
@@ -80,3 +90,11 @@ When motion is reduced, the mark stays still.
 ## Earth
 
 <Canvas of={LoadingStories.Earth} />
+
+## Bars
+
+<Canvas of={LoadingStories.Bars} />
+
+## Still
+
+<Canvas of={LoadingStories.Still} />

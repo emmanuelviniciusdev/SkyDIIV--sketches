@@ -43,6 +43,15 @@
   animation: spinner-pixel-tick 0.8s steps(1, end) infinite;
 }
 
+/* Pixel bar: same tick chase as the spinner, clipped to a line of copy. */
+.skeleton-pixel {
+  display: block;
+  overflow: hidden;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  color: color-mix(in srgb, var(--muted-foreground) 42%, var(--background));
+}
+
 .loading-earth__mark {
   image-rendering: auto;
 }

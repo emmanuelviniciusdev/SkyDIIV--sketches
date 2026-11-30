@@ -69,6 +69,7 @@ export {
   SelectTrigger,
   SelectValue,
 } from './components/select'
+export { Skeleton } from './components/skeleton'
 export { Slider } from './components/slider'
 export type { SliderProps } from './components/slider'
 export { SparklingStar } from './components/sparkling-star'
